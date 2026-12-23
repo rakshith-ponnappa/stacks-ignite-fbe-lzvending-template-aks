@@ -10,7 +10,7 @@ This repository is a source template, so placeholder tokens such as `__APPLICATI
 
 Owner: Platform Engineering Team
 
-> **Redacted for publication.** Values shown as `XXX` (internal IP ranges, next-hop addresses, state storage account names, staff emails) were removed on purpose. The shared modules and workflows it calls live in private repositories, so this template is a reference and cannot be deployed or run as is.
+> **Redacted for publication.** Values shown as `XXX` (internal IP ranges, next-hop addresses, state storage account names, staff emails) were removed on purpose. The shared modules and workflows it calls live in private repositories, so this template is a reference and cannot be deployed as is. The original deployment workflows are in `docs/reference-workflows`; `ci.yml` checks formatting and validates the 11 modules that need no private source.
 
 ## What this template deploys
 
@@ -65,8 +65,8 @@ Core versus app-layer boundary:
 ## Pipeline behavior
 
 Workflow files:
-- `.github/workflows/pipeline.yml` for the core landing-zone pipeline.
-- `.github/workflows/pipeline-app-orchestration.yml` for application-layer scaffolding.
+- `docs/reference-workflows/pipeline.yml` for the core landing-zone pipeline.
+- `docs/reference-workflows/pipeline-app-orchestration.yml` for application-layer scaffolding.
 
 Core workflow triggers:
 - Push to `main` with path filters covering workflow, build, and `deploy/core` changes.

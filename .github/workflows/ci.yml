@@ -1,0 +1,61 @@
+name: ci
+
+# Checks that work without the private source repositories. The original deployment
+# workflows are kept for reference in docs/reference-workflows.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: hashicorp/setup-terraform@v4
+      - name: Terraform format
+        run: terraform fmt -check -recursive
+      - name: Variable files are valid JSON
+        run: |
+          for f in deploy/core/terraform/workspace_variables/*.json; do
+            python3 -m json.tool "$f" > /dev/null || { echo "invalid: $f"; exit 1; }
+          done
+      - name: Redacted values stay redacted
+        run: |
+          if grep -rnE '"(next_hop_in_ip_address|storage_account_name)": *"[^X]|storage_account_name += "[^X]' deploy; then
+            echo "Unredacted value found"; exit 1
+          fi
+
+  validate:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        module:
+          - deploy/core/terraform/modules/az_acr
+          - deploy/core/terraform/modules/az_frontdoor
+          - deploy/core/terraform/modules/az_log_analytics
+          - deploy/core/terraform/modules/az_network
+          - deploy/core/terraform/modules/az_postgresql
+          - deploy/core/terraform/modules/demo_app
+          - deploy/core/terraform/modules/network_policies
+          - deploy/core/terraform/modules/tf_remote_state
+          - deploy/shared/modules/az_keyvault
+          - deploy/shared/modules/az_storage
+          - deploy/shared/modules/tf_remote_state
+    defaults:
+      run:
+        working-directory: ${{ matrix.module }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: hashicorp/setup-terraform@v4
+      - run: terraform init -backend=false -input=false
+      - run: terraform validate
