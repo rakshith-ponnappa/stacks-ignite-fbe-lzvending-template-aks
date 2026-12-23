@@ -31,13 +31,13 @@ module "remote_state" {
   remote_state_configs = {
     # Management remote states (provides AMPLS details for LAW linking)
     "management_eastus2" = {
-      storage_account_name = "steus2manprdtfstatecig"
+      storage_account_name = "XXX"
       container_name       = "tfstate"
       key                  = "management/core"
       use_azuread_auth     = true
     }
     "management_centralus" = {
-      storage_account_name = "stcusmanprdtfstatejqp"
+      storage_account_name = "XXX"
       container_name       = "tfstate"
       key                  = "management/core"
       use_azuread_auth     = true
@@ -45,26 +45,26 @@ module "remote_state" {
 
     # Connectivity remote states
     "connectivity_eastus2" = {
-      storage_account_name = "steus2conprdtfstatewee"
+      storage_account_name = "XXX"
       container_name       = "tfstate"
       key                  = "connectivity/core"
       use_azuread_auth     = true
     }
     "connectivity_centralus" = {
-      storage_account_name = "stcusconprdtfstatensj"
+      storage_account_name = "XXX"
       container_name       = "tfstate"
       key                  = "connectivity/core"
       use_azuread_auth     = true
     }
     # Identity remote states (provides domain_controller_private_ips for DNS)
     "identity_eastus2" = {
-      storage_account_name = "steus2ideprdtfstatehe1"
+      storage_account_name = "XXX"
       container_name       = "tfstate"
       key                  = "identity/core"
       use_azuread_auth     = true
     }
     "identity_centralus" = {
-      storage_account_name = "stcusideprdtfstateaee"
+      storage_account_name = "XXX"
       container_name       = "tfstate"
       key                  = "identity/core"
       use_azuread_auth     = true

@@ -5,7 +5,7 @@ component_names = ["networking", "azcr", "afd", "aks", "monitor", "identity", "p
 postgresql_admin_group_name                   = "fb-postgress-admin-__APPLICATION_NAME__"
 postgresql_admin_principal_type               = "Group"
 postgresql_admin_group_object_id              = null
-postgresql_fallback_admin_user_principal_name = "zz_spr.ext@fivebelow.com"
+postgresql_fallback_admin_user_principal_name = "XXX@XXX.com"
 
 # Tagging
 ProductDomain   = "Enterprise"
@@ -15,7 +15,7 @@ Environment     = "Production"
 Role            = "Management"
 Criticality     = "High"
 CostCode        = "CC12345"
-Owner           = "user@fivebelow.com"
+Owner           = "XXX@XXX.com"
 CreatedOn       = "2024-10-01"
-CreatedBy       = "user@fivebelow.com"
+CreatedBy       = "XXX@XXX.com"
 Monitoring      = "AzureMonitor"

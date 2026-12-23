@@ -10,6 +10,8 @@ This repository is a source template, so placeholder tokens such as `__APPLICATI
 
 Owner: Platform Engineering Team
 
+> **Redacted for publication.** Values shown as `XXX` (internal IP ranges, next-hop addresses, state storage account names, staff emails) were removed on purpose. The shared modules and workflows it calls live in private repositories, so this template is a reference and cannot be deployed or run as is.
+
 ## What this template deploys
 
 Core landing-zone resources:
