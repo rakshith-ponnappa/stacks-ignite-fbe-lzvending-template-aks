@@ -231,7 +231,7 @@ Global suppressions in `.checkov.yaml` (24 total):
 
 Backend uses `azurerm` with `use_azuread_auth = true`. Storage account and resource group are injected at runtime through pipeline variables.
 
-This template also opts into post-apply backend lockdown through `TFSTATE_LOCKDOWN_ENABLED: "true"` and `TFSTATE_DNS_LOOKUP_SUBSCRIPTION: "fb-connectivity-1"` in `build/gha/pipelines/core/templates/variables/common_pipeline_variables.yml`. Because the core workflow sets `state_lockdown_all_location_storage_accounts: true`, generated repos must provide `STATE_STORAGE_ACCOUNT_NAME_EUS2` and `STATE_STORAGE_ACCOUNT_NAME_CUS` in each GitHub Environment so both regional backend accounts can be locked down after apply.
+This template also opts into post-apply backend lockdown through `TFSTATE_LOCKDOWN_ENABLED: "true"` and `TFSTATE_DNS_LOOKUP_SUBSCRIPTION: "XXX"` in `build/gha/pipelines/core/templates/variables/common_pipeline_variables.yml`. Because the core workflow sets `state_lockdown_all_location_storage_accounts: true`, generated repos must provide `STATE_STORAGE_ACCOUNT_NAME_EUS2` and `STATE_STORAGE_ACCOUNT_NAME_CUS` in each GitHub Environment so both regional backend accounts can be locked down after apply.
 
 ### Workspace Variable Convention
 

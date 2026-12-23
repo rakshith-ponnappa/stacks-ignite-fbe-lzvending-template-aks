@@ -273,7 +273,7 @@
 | create\_frontdoor | Whether to create the Azure Front Door | `bool` | `true` | no |
 | create\_keyvault | Whether to create a Key Vault resource. | `bool` | `false` | no |
 | create\_postgresql | Whether to create the PostgreSQL Flexible Server | `bool` | `true` | no |
-| demo\_app\_hostname | Hostname for the demo app ingress, must match Front Door origin\_host\_header | `string` | `"demo-app.internal.fivebelow.com"` | no |
+| demo\_app\_hostname | Hostname for the demo app ingress, must match Front Door origin\_host\_header | `string` | `"demo-app.internal.XXX.com"` | no |
 | deploy\_demo\_app | Whether to deploy the demo application for testing App Routing ingress with PLS | `bool` | `false` | no |
 | dns\_service\_ip | The DNS service IP for the AKS cluster. | `string` | `""` | no |
 | enable\_agic | Whether to enable the AGIC addon on AKS with a brown-field Application Gateway v2 | `bool` | `false` | no |

@@ -22,4 +22,4 @@ TF_VAR_dns_service_ip: '10.0.0.10'
 
 # Optional state storage lockdown (taskctl state:storage:lockdown)
 TFSTATE_LOCKDOWN_ENABLED: "true"
-TFSTATE_DNS_LOOKUP_SUBSCRIPTION: "fb-connectivity-1"
+TFSTATE_DNS_LOOKUP_SUBSCRIPTION: "XXX"

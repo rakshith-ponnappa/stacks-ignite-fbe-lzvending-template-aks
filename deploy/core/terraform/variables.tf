@@ -562,7 +562,7 @@ variable "deploy_demo_app" {
 variable "demo_app_hostname" {
   description = "Hostname for the demo app ingress, must match Front Door origin_host_header"
   type        = string
-  default     = "demo-app.internal.fivebelow.com"
+  default     = "demo-app.internal.XXX.com"
 }
 
 variable "aks_aad_server_app_id" {
